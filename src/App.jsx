@@ -1,4 +1,5 @@
-import GlowBackground from './components/GlowBackground.jsx'
+import Squares from './components/reactbits/Squares.jsx'
+import ClickSpark from './components/reactbits/ClickSpark.jsx'
 import Loader from './components/Loader.jsx'
 import Header from './components/Header.jsx'
 import Home from './components/Home.jsx'
@@ -12,7 +13,8 @@ import ScrollEffects from './components/ScrollEffects.jsx'
 export default function App() {
   return (
     <>
-      <GlowBackground />
+      <Squares />
+      <ClickSpark />
       <Loader />
       <ScrollEffects />
       <Header />

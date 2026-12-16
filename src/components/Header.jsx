@@ -75,6 +75,23 @@ export default function Header() {
     return () => window.removeEventListener('keydown', handleEscape)
   }, [menuOpen])
 
+  // Light / dark theme. index.html already set it before the page drew; this keeps React in sync.
+  const [theme, setTheme] = useState(() => document.documentElement.dataset.theme || 'dark')
+
+  const toggleTheme = () => {
+    const next = theme === 'light' ? 'dark' : 'light'
+    const root = document.documentElement
+    root.classList.add('theme-switching')
+    root.dataset.theme = next
+    try {
+      localStorage.setItem('theme', next)
+    } catch {
+      // private mode: the choice just won't be remembered
+    }
+    setTheme(next)
+    setTimeout(() => root.classList.remove('theme-switching'), 350)
+  }
+
   const handleLinkClick = (id) => {
     setActive(id)
     setMenuOpen(false)
@@ -86,6 +103,16 @@ export default function Header() {
       <a href="#home" className="floating-logo" onClick={() => handleLinkClick('home')}>
         <span>R</span>ielzy<span className="logo-dot">.</span>
       </a>
+
+      <button
+        type="button"
+        className="theme-toggle"
+        onClick={toggleTheme}
+        aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
+        title={theme === 'light' ? 'Dark mode' : 'Light mode'}
+      >
+        <i className={theme === 'light' ? 'fa-solid fa-moon' : 'fa-solid fa-sun'} aria-hidden="true" />
+      </button>
 
       <button
         className={`floating-menu-toggle ${menuOpen ? 'is-open' : ''}`}
