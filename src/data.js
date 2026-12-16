@@ -172,12 +172,20 @@ export const projects = [
 
 
 
+// handle: optional text under the name (otherwise it's taken from the end of the URL)
 export const socials = [
-  { name: 'Instagram', className: 'instagram', icon: 'fa-instagram', url: 'https://www.instagram.com/rielzyyyyyyyy/' },
+  {
+    name: 'LinkedIn',
+    className: 'linkedin',
+    icon: 'fa-linkedin-in',
+    url: 'https://www.linkedin.com/in/jesriel-dave-pandan-a79165453/',
+    handle: 'Jesriel Dave Pandan',
+  },
   { name: 'GitHub', className: 'github', icon: 'fa-github', url: 'https://github.com/jesrielpandan26-svg' },
+  { name: 'Facebook', className: 'facebook', icon: 'fa-facebook-f', url: 'https://www.facebook.com/jesrieldave.pandan/' },
+  { name: 'Telegram', className: 'telegram', icon: 'fa-telegram', url: 'https://t.me/Asrileee' },
+  { name: 'Instagram', className: 'instagram', icon: 'fa-instagram', url: 'https://www.instagram.com/rielzyyyyyyyy/' },
 ]
 
-// To receive contact-form messages in your email:
-// 1. Sign up free at https://formspree.io and create a form
-// 2. Paste its URL here, e.g. 'https://formspree.io/f/abcdwxyz'
-export const FORM_ENDPOINT = ''
+// Shown on the "Email me" card in Contact (copy button + opens the visitor's email app)
+export const CONTACT_EMAIL = 'jesrielpandan26@gmail.com'

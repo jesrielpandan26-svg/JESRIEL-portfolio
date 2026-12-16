@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<!--
+  Source for public/JES.pdf (the "Download CV" file).
+  Edit this file, then re-create the PDF with Chrome:
+    chrome --headless=new --no-pdf-header-footer --print-to-pdf="public/JES.pdf" cv/cv.html
+  (or open it in Chrome → Print → Save as PDF, A4, margins: none, background graphics on)
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Jesriel Dave Pandan — Curriculum Vitae</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  @page { size: A4; margin: 0; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { background: #fff; }
+  body {
+    width: 210mm; height: 297mm; overflow: hidden;
+    padding: 16mm 15mm 12mm;
+    font-family: "Archivo", "Segoe UI", Arial, sans-serif;
+    font-size: 9.2pt; line-height: 1.45; color: #3a3a3a;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  a { color: inherit; text-decoration: none; }
+
+  /* ---------- top: photo + name ---------- */
+  .top { display: grid; grid-template-columns: 52mm 1fr; column-gap: 10mm; align-items: center; }
+  .photo { width: 52mm; height: 52mm; object-fit: cover; object-position: center 22%; display: block; background: #ddd; }
+  h1 {
+    font-size: 30pt; line-height: 1.02; font-weight: 800; letter-spacing: 0.01em;
+    color: #4a4a4a; text-transform: uppercase;
+  }
+  .role {
+    margin-top: 6pt; font-size: 10pt; font-weight: 600; font-style: italic;
+    letter-spacing: 0.08em; text-transform: uppercase; color: #6b6b6b;
+  }
+
+  /* ---------- two columns ---------- */
+  .cols { display: grid; grid-template-columns: 52mm 1fr; column-gap: 10mm; margin-top: 9mm; }
+  .side { padding-right: 2mm; }
+  .main { border-left: 0.8pt solid #4a4a4a; padding-left: 7mm; }
+
+  h2 {
+    font-size: 11pt; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase;
+    color: #2f2f2f; margin-bottom: 6pt;
+  }
+  .block + .block { margin-top: 13pt; }
+
+  /* contact list with round icons */
+  .contact { list-style: none; }
+  .contact li { display: grid; grid-template-columns: 16pt 1fr; gap: 7pt; align-items: center; margin-bottom: 7pt; font-size: 8.4pt; overflow-wrap: anywhere; }
+  .contact i {
+    width: 16pt; height: 16pt; border: 0.9pt solid #3a3a3a; border-radius: 50%;
+    display: grid; place-items: center; font-size: 7pt; color: #2f2f2f;
+  }
+
+  .bullets { list-style: none; }
+  .bullets li { position: relative; padding-left: 9pt; margin-bottom: 2.5pt; }
+  .bullets li::before { content: "•"; position: absolute; left: 0; color: #4a4a4a; }
+  .muted { color: #7a7a7a; font-size: 8.4pt; }
+
+  /* skill bars like the template's language bars */
+  .bar { margin-bottom: 7pt; }
+  .bar b { display: block; font-size: 8.6pt; font-weight: 700; color: #2f2f2f; margin-bottom: 2.5pt; }
+  .bar span { display: block; height: 2.2pt; background: #d9d9d9; }
+  .bar span::after { content: ""; display: block; height: 100%; width: var(--w); background: #3a3a3a; }
+
+  /* main column entries */
+  .entry + .entry { margin-top: 9pt; }
+  .entry-head { display: flex; justify-content: space-between; gap: 8pt; align-items: baseline; }
+  .entry-title { font-weight: 700; color: #2f2f2f; font-size: 9.6pt; }
+  .entry-meta { font-size: 8.2pt; color: #6b6b6b; white-space: nowrap; }
+  .entry-sub { font-style: italic; color: #555; font-size: 8.6pt; margin-top: 1pt; }
+  .entry ul { margin-top: 3pt; }
+  .tech { margin-top: 3pt; font-size: 8.2pt; color: #6b6b6b; }
+  .tech b { color: #3a3a3a; }
+
+  .edu { display: grid; grid-template-columns: 22mm 1fr; column-gap: 4mm; }
+  .edu-year { font-weight: 700; color: #2f2f2f; }
+</style>
+</head>
+<body>
+  <!-- photo + name -->
+  <div class="top">
+    <img class="photo" src="../public/4r.jpg" alt="Jesriel Dave Pandan">
+    <div>
+      <h1>Jesriel Dave<br>Pandan</h1>
+      <p class="role">Aspiring Full-Stack Web Developer</p>
+    </div>
+  </div>
+
+  <div class="cols">
+    <!-- ================= LEFT ================= -->
+    <aside class="side">
+      <div class="block">
+        <ul class="contact">
+          <li><i class="fa-solid fa-envelope"></i><a href="mailto:jesrielpandan26@gmail.com">jesrielpandan26@gmail.com</a></li>
+          <li><i class="fa-brands fa-linkedin-in"></i><a href="https://www.linkedin.com/in/jesriel-dave-pandan-a79165453/">LinkedIn: Jesriel Dave Pandan</a></li>
+          <li><i class="fa-brands fa-github"></i><a href="https://github.com/jesrielpandan26-svg">GitHub: jesrielpandan26-svg</a></li>
+          <li><i class="fa-solid fa-globe"></i><a href="https://jesrielpandan26-svg.github.io/JESRIEL-portfolio/">Portfolio: jesrielpandan26-svg<wbr>.github.io/JESRIEL-portfolio</a></li>
+        </ul>
+      </div>
+
+      <div class="block">
+        <h2>Expertise</h2>
+        <ul class="bullets">
+          <li>Full-stack web development</li>
+          <li>Database design (MySQL)</li>
+          <li>Payment API integration</li>
+          <li>Responsive UI design</li>
+          <li>Object-oriented programming</li>
+          <li>Version control (Git)</li>
+        </ul>
+      </div>
+
+      <div class="block">
+        <h2>Languages</h2>
+        <div class="bar"><b>PHP &amp; MySQL</b><span style="--w: 80%"></span></div>
+        <div class="bar"><b>HTML &amp; CSS</b><span style="--w: 80%"></span></div>
+        <div class="bar"><b>JavaScript</b><span style="--w: 65%"></span></div>
+        <div class="bar"><b>Java</b><span style="--w: 60%"></span></div>
+        <div class="bar"><b>Python</b><span style="--w: 55%"></span></div>
+      </div>
+
+      <div class="block">
+        <h2>Tools</h2>
+        <ul class="bullets">
+          <li>Git &amp; GitHub</li>
+          <li>VS Code</li>
+          <li>XAMPP</li>
+          <li>Netlify &amp; GitHub Pages</li>
+        </ul>
+        <p class="muted" style="margin-top:4pt">Learning: React, Laravel</p>
+      </div>
+    </aside>
+
+    <!-- ================= RIGHT ================= -->
+    <main class="main">
+      <div class="block">
+        <h2>About Me</h2>
+        <p>
+          Second-year BSIT student who enjoys building complete, user-friendly web applications,
+          from clean front-ends to the databases behind them. Experienced with PHP and MySQL,
+          currently strengthening skills in React and Laravel, and eager to grow through an
+          internship or project work with a development team.
+        </p>
+      </div>
+
+      <div class="block">
+        <h2>Projects</h2>
+
+        <div class="entry">
+          <div class="entry-head">
+            <span class="entry-title">Climbex — Online Service Marketplace</span>
+            <span class="entry-meta">Final project · Team of 2</span>
+          </div>
+          <ul class="bullets">
+            <li>Customer, service-provider and admin dashboards.</li>
+            <li>PayMongo payments (GCash, Maya, QR Ph, card) confirmed by webhook and held until the customer confirms completion.</li>
+            <li>Live chat, automatic pricing, and ID + selfie verification.</li>
+          </ul>
+          <p class="tech"><b>Tech:</b> PHP 8, MySQL, JavaScript, PayMongo API</p>
+        </div>
+
+        <div class="entry">
+          <div class="entry-head">
+            <span class="entry-title">StaySync — Boarding House Management</span>
+            <span class="entry-meta">Web application</span>
+          </div>
+          <ul class="bullets">
+            <li>Admin and tenant portals with role-based access.</li>
+            <li>OOP design with manager classes, models and custom exceptions; room-capacity and duplicate-tenant checks.</li>
+          </ul>
+          <p class="tech"><b>Tech:</b> Python, Flask, Jinja</p>
+        </div>
+
+        <div class="entry">
+          <div class="entry-head">
+            <span class="entry-title">Personal Portfolio Website</span>
+            <span class="entry-meta">Web application</span>
+          </div>
+          <ul class="bullets">
+            <li>Responsive React site with light/dark theme, auto-deployed with GitHub Actions.</li>
+          </ul>
+          <p class="tech"><b>Tech:</b> React, Vite, CSS</p>
+        </div>
+
+        <div class="entry">
+          <div class="entry-head">
+            <span class="entry-title">Who Wants to Be a Billionaire</span>
+            <span class="entry-meta">Console game</span>
+          </div>
+          <ul class="bullets">
+            <li>Interactive console quiz game built with Java fundamentals.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="block">
+        <h2>Education</h2>
+        <div class="edu">
+          <span class="edu-year">Ongoing</span>
+          <div>
+            <div class="entry-title">Bachelor of Science in Information Technology</div>
+            <div class="entry-sub">Caraga State University – Cabadbaran Campus · 2nd Year</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="block">
+        <h2>Certificate</h2>
+        <div class="edu">
+          <span class="edu-year">2026</span>
+          <div>
+            <div class="entry-title">Hands-On Laravel Framework Workshop</div>
+            <div class="entry-sub">Ethel Programming Computer Programming Services · Participation</div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

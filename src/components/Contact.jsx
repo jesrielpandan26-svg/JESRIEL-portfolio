@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { socials, FORM_ENDPOINT } from '../data.js'
+import { useEffect, useRef, useState } from 'react'
+import { socials, CONTACT_EMAIL } from '../data.js'
 
 // "https://github.com/jesrielpandan26-svg" → "@jesrielpandan26-svg"
 const handleFrom = (url) => {
@@ -7,45 +7,29 @@ const handleFrom = (url) => {
   return last ? `@${last}` : null
 }
 
-const STATUS_TEXT = {
-  sending: 'Sending…',
-  sent: 'Thanks! Your message was sent — I\'ll get back to you soon.',
-  error: 'Something went wrong. Please try again.',
-  network: 'Network error. Please check your connection and try again.',
-  offline: 'The form isn\'t connected yet. Please reach me on the links instead.',
-}
+const MAIL_SUBJECT = 'Hello from your portfolio'
 
 export default function Contact() {
-  const [status, setStatus] = useState('idle')
+  const [copied, setCopied] = useState(false)
+  const timer = useRef(null)
+  useEffect(() => () => clearTimeout(timer.current), [])
 
-  const handleSubmit = async (e) => {
-    e.preventDefault()
-    const form = e.target
-
-    if (!FORM_ENDPOINT) {
-      setStatus('offline')
-      return
-    }
-
-    setStatus('sending')
+  const copyEmail = async () => {
     try {
-      const res = await fetch(FORM_ENDPOINT, {
-        method: 'POST',
-        headers: { Accept: 'application/json' },
-        body: new FormData(form),
-      })
-      if (res.ok) {
-        setStatus('sent')
-        form.reset()
-      } else {
-        setStatus('error')
-      }
+      await navigator.clipboard.writeText(CONTACT_EMAIL)
     } catch {
-      setStatus('network')
+      // older browsers: select-and-copy fallback
+      const input = document.createElement('input')
+      input.value = CONTACT_EMAIL
+      document.body.appendChild(input)
+      input.select()
+      document.execCommand('copy')
+      input.remove()
     }
+    setCopied(true)
+    clearTimeout(timer.current)
+    timer.current = setTimeout(() => setCopied(false), 2000)
   }
-
-  const tone = status === 'sent' ? 'success' : status === 'sending' ? 'info' : 'error'
 
   return (
     <section id="contact" className="contact-section">
@@ -56,13 +40,13 @@ export default function Contact() {
             Let's <span className="text-accent">work together</span>
           </h2>
           <p className="contact-lede">
-            Have a project, a question, or just want to say hi? Send a message, or find me on
+            Have a project, a question, or just want to say hi? Send me an email, or find me on
             the links below.
           </p>
 
           <ul className="contact-links">
             {socials.map((s) => {
-              const handle = handleFrom(s.url)
+              const handle = s.handle || handleFrom(s.url)
               return (
                 <li key={s.name}>
                   <a href={s.url} target="_blank" rel="noopener noreferrer" className="contact-link">
@@ -81,52 +65,53 @@ export default function Contact() {
           </ul>
         </div>
 
-        <form className="contact-card" onSubmit={handleSubmit}>
-          <div className="field-row">
-            <div className="field">
-              <label htmlFor="contact-name">Name</label>
-              <input
-                id="contact-name"
-                type="text"
-                name="name"
-                placeholder="Juan Dela Cruz"
-                autoComplete="name"
-                required
-              />
-            </div>
-            <div className="field">
-              <label htmlFor="contact-email">Email</label>
-              <input
-                id="contact-email"
-                type="email"
-                name="email"
-                placeholder="you@example.com"
-                autoComplete="email"
-                required
-              />
-            </div>
+        <div className="contact-card email-card">
+          <span className="email-card-icon" aria-hidden="true">
+            <i className="fa-solid fa-envelope" />
+          </span>
+
+          <div className="email-card-head">
+            <p className="email-card-label">Email me</p>
+            <p className="email-card-text">
+              The best way to reach me — for internships, projects or a quick hello.
+            </p>
           </div>
 
-          <div className="field">
-            <label htmlFor="contact-message">Message</label>
-            <textarea
-              id="contact-message"
-              name="message"
-              rows="5"
-              placeholder="Tell me a bit about what you have in mind…"
-              required
-            />
+          <div className="email-card-address">
+            <a href={`mailto:${CONTACT_EMAIL}`} className="email-card-value">
+              {CONTACT_EMAIL}
+            </a>
+            <button
+              type="button"
+              className={`email-copy ${copied ? 'is-copied' : ''}`}
+              onClick={copyEmail}
+              aria-label={copied ? 'Email copied' : 'Copy email address'}
+            >
+              <i className={copied ? 'fa-solid fa-check' : 'fa-regular fa-copy'} aria-hidden="true" />
+              <span>{copied ? 'Copied' : 'Copy'}</span>
+            </button>
           </div>
 
-          <button type="submit" className="contact-submit" disabled={status === 'sending'}>
-            {status === 'sending' ? 'Sending…' : 'Send message'}
-            <span aria-hidden="true">→</span>
-          </button>
+          <div className="email-card-actions">
+            <a
+              href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(MAIL_SUBJECT)}`}
+              className="contact-submit"
+            >
+              <i className="fa-solid fa-paper-plane" aria-hidden="true" /> Send an email
+            </a>
+            <a
+              href={`${import.meta.env.BASE_URL}JES.pdf`}
+              download="Jesriel CV Resume.pdf"
+              className="btn btn-ghost email-card-cv"
+            >
+              <i className="fa-solid fa-download" aria-hidden="true" /> Download CV
+            </a>
+          </div>
 
-          <p className={`form-status form-status--${tone}`} role="status" aria-live="polite">
-            {status !== 'idle' && status !== 'sending' && STATUS_TEXT[status]}
+          <p className="sr-only" role="status" aria-live="polite">
+            {copied ? 'Email address copied to clipboard' : ''}
           </p>
-        </form>
+        </div>
       </div>
     </section>
   )
