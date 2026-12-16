@@ -6,7 +6,9 @@ html.intro-active .home .id-card { opacity: 0; }
 .home .id-card { transition: opacity 0.4s ease, transform 0.3s ease, box-shadow 0.3s ease; }
 
 .intro {
-  --accent: #ff7a2d;
+  /* black & white like the rest of the site: white is the highlight */
+  --accent: #fafafa;
+  --accent-rgb: 255, 255, 255;
   --mono: ui-monospace, "Cascadia Code", Consolas, "Courier New", monospace;
   position: fixed;
   inset: 0;
@@ -60,7 +62,7 @@ html.intro-active .home .id-card { opacity: 0; }
   translate: -50% 0;
   background:
     repeating-linear-gradient(180deg, transparent 0 18px, rgba(0, 0, 0, 0.25) 18px 20px),
-    linear-gradient(90deg, #b44d12, var(--accent) 40%, #ff9b5d 55%, #b44d12);
+    linear-gradient(90deg, #6b6b6b, #d4d4d4 40%, #ffffff 55%, #6b6b6b);
   transition: opacity 0.35s ease;
 }
 
@@ -84,8 +86,8 @@ html.intro-active .home .id-card { opacity: 0; }
   padding: 12px;
   border-radius: 16px;
   background: #141414;
-  border: 2px solid rgba(255, 122, 45, 0.45);
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.03), 0 25px 60px rgba(0, 0, 0, 0.6), 0 0 30px rgba(255, 122, 45, 0.18);
+  border: 2px solid rgba(var(--accent-rgb), 0.45);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.03), 0 25px 60px rgba(0, 0, 0, 0.6), 0 0 30px rgba(var(--accent-rgb), 0.18);
   transform-origin: top left; /* needed for the fly-to-hero animation */
   color: #fff;
   font-family: "Poppins", sans-serif;
@@ -231,7 +233,7 @@ html.intro-active .home .id-card { opacity: 0; }
   opacity: 0;
   pointer-events: none;
   background: var(--accent);
-  box-shadow: 0 0 12px 2px var(--accent), 0 0 40px 6px rgba(255, 122, 45, 0.45);
+  box-shadow: 0 0 12px 2px var(--accent), 0 0 40px 6px rgba(var(--accent-rgb), 0.45);
 }
 
 /* glow trail above the line */
@@ -242,7 +244,7 @@ html.intro-active .home .id-card { opacity: 0; }
   right: 0;
   bottom: 2px;
   height: 70px;
-  background: linear-gradient(to top, rgba(255, 122, 45, 0.22), transparent);
+  background: linear-gradient(to top, rgba(var(--accent-rgb), 0.22), transparent);
 }
 
 .intro--scan .intro-scanline {
@@ -311,7 +313,7 @@ html.intro-active .home .id-card { opacity: 0; }
   height: 8px;
   border-radius: 50%;
   background: #6b6b6b;
-  box-shadow: 0 0 0 0 rgba(255, 122, 45, 0.6);
+  box-shadow: 0 0 0 0 rgba(var(--accent-rgb), 0.6);
 }
 
 .intro--scan .intro-status-dot {
@@ -401,7 +403,7 @@ html.intro-active .home .id-card { opacity: 0; }
 
 @keyframes introDecode {
   0%   { color: transparent; background: #262626; }
-  50%  { color: var(--c, #fff); background: rgba(255, 122, 45, 0.35); }
+  50%  { color: var(--c, #fff); background: rgba(var(--accent-rgb), 0.35); }
   100% { color: var(--c, #fff); background: transparent; }
 }
 
@@ -417,8 +419,8 @@ html.intro-active .home .id-card { opacity: 0; }
 }
 
 @keyframes introPing {
-  from { box-shadow: 0 0 0 0 rgba(255, 122, 45, 0.6); }
-  to   { box-shadow: 0 0 0 10px rgba(255, 122, 45, 0); }
+  from { box-shadow: 0 0 0 0 rgba(var(--accent-rgb), 0.6); }
+  to   { box-shadow: 0 0 0 10px rgba(var(--accent-rgb), 0); }
 }
 
 @media (max-width: 480px) {

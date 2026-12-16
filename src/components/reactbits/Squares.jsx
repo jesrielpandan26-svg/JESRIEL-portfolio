@@ -32,7 +32,7 @@ export default function Squares({
       const light = document.documentElement.dataset.theme === 'light'
       bgRgb = css.getPropertyValue('--bg-rgb').trim() || '8, 8, 10'
       borderColor = `rgba(${ink}, ${light ? 0.05 : 0.04})`
-      hoverFillColor = light ? 'rgba(0, 0, 0, 0.05)' : 'rgba(255, 122, 45, 0.10)'
+      hoverFillColor = light ? 'rgba(0, 0, 0, 0.05)' : 'rgba(255, 255, 255, 0.09)'
     }
     readColors()
     const themeWatcher = new MutationObserver(() => {

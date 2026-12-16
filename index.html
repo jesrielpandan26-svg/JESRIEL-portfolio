@@ -32,11 +32,11 @@
     <meta name="twitter:image" content="https://jesrielpandan26-svg.github.io/JESRIEL-portfolio/og-image.png?v=2" />
     <script>
       // Pick the theme before the page draws, so it never flashes the wrong one.
-      // Saved choice first, otherwise follow the device setting.
+      // Light (white) by default; dark only if the visitor picked it with the toggle.
       (function () {
         var saved = null
         try { saved = localStorage.getItem('theme') } catch (e) {}
-        var light = saved ? saved === 'light' : matchMedia('(prefers-color-scheme: light)').matches
+        var light = saved !== 'dark'
         document.documentElement.dataset.theme = light ? 'light' : 'dark'
       })()
     </script>

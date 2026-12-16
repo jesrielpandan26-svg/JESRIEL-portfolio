@@ -10,36 +10,36 @@
 
   /* Theme helpers (as "r, g, b" so they can be used in rgba()) */
   --ink-rgb: 255, 255, 255;   /* thin tints, hover fills and borders */
-  --panel-rgb: 14, 14, 14;    /* see-through panels like the header */
-  --bg-rgb: 8, 8, 10;
-  --code-bg: #050506;
+  --panel-rgb: 10, 10, 10;    /* see-through panels like the header */
+  --bg-rgb: 10, 10, 10;
+  --code-bg: #0a0a0a;
   --shadow-rgb: 0, 0, 0;      /* shadow color */
   --shadow-k: 1;              /* shadow strength (light mode uses much softer ones) */
-  --accent-rgb: 255, 122, 45; /* accent as "r, g, b" for tints and glows */
+  --accent-rgb: 250, 250, 250; /* accent as "r, g, b": white, the dark twin of light mode's black */
 
-  /* Surfaces: near-black, layered slightly lighter */
-  --bg: #08080a;
-  --surface: #0f0f12;
-  --surface-2: #151519;
-  --surface-3: #1c1c21;
+  /* Surfaces: neutral near-black, layered slightly lighter */
+  --bg: #0a0a0a;
+  --surface: #141414;
+  --surface-2: #1a1a1a;
+  --surface-3: #222222;
 
   /* Borders: thin white at low opacity, not orange */
-  --border: rgba(var(--ink-rgb), 0.08);
-  --border-strong: rgba(var(--ink-rgb), 0.14);
+  --border: rgba(var(--ink-rgb), 0.1);
+  --border-strong: rgba(var(--ink-rgb), 0.18);
 
   /* Text */
-  --text: #f4f4f5;
-  --text-secondary: #d4d4d8;
-  --text-muted: #a1a1aa;
-  --text-subtle: #71717a;
+  --text: #fafafa;
+  --text-secondary: #d4d4d4;
+  --text-muted: #a3a3a3;
+  --text-subtle: #8a8a8a;
 
-  /* Accent: used sparingly, for what matters */
-  --accent: #ff7a2d;
-  --accent-hover: #ff9152;
-  --accent-soft: rgba(255, 122, 45, 0.1);
-  --accent-border: rgba(255, 122, 45, 0.4);
-  --accent-glow: rgba(255, 122, 45, 0.18);
-  --on-accent: #140a03;
+  /* Black & white: white takes the place of orange (mirror of light mode) */
+  --accent: #fafafa;
+  --accent-hover: #d4d4d4;
+  --accent-soft: rgba(255, 255, 255, 0.06);
+  --accent-border: rgba(255, 255, 255, 0.3);
+  --accent-glow: rgba(255, 255, 255, 0.06);
+  --on-accent: #0a0a0a;
 
   /* Type */
   --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -4201,3 +4201,48 @@ html, body{ overflow-x: clip; }
 @media (max-width: 480px){
   .email-card-actions{ grid-template-columns: 1fr; }
 }
+
+/* ---------- dark mode: a little life ----------
+   Two soft white lights drift slowly behind everything (no color, just light).
+   Sits on the grid but under all content; off in light mode and with reduced motion. */
+html:not([data-theme="light"]) body::after{
+  content: "";
+  position: fixed;
+  inset: -20%;
+  z-index: -1; /* after the grid canvas in the page, so it lies on top of it */
+  pointer-events: none;
+  background:
+    radial-gradient(38% 32% at 22% 18%, rgba(255, 255, 255, 0.13), transparent 70%),
+    radial-gradient(34% 30% at 82% 72%, rgba(255, 255, 255, 0.08), transparent 70%);
+  animation: darkLight 14s ease-in-out infinite alternate;
+}
+
+@keyframes darkLight{
+  0%   { transform: translate(0, 0) scale(1); }
+  50%  { transform: translate(10%, 6%) scale(1.12); }
+  100% { transform: translate(-6%, 10%) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce){
+  html:not([data-theme="light"]) body::after{ animation: none; }
+}
+
+
+/* a slow shine sweeps across the name, word by word (dark mode) */
+html:not([data-theme="light"]) .hero-word--accent{
+  color: transparent;
+  background: linear-gradient(100deg, #fafafa 42%, #7a7a7a 50%, #fafafa 58%) 100% 0 / 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: heroIn 0.8s var(--ease-out) both, heroShine 6s ease-in-out infinite;
+  animation-delay: calc(var(--d, 0) * 70ms + 120ms), calc(var(--d, 0) * 140ms + 2s);
+}
+@keyframes heroShine{
+  0%, 55% { background-position: 100% 0; }
+  100%    { background-position: 0% 0; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  html:not([data-theme="light"]) .hero-word--accent{ animation: none; color: var(--text); background: none; }
+}
+

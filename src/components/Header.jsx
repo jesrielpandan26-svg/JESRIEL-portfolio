@@ -76,7 +76,7 @@ export default function Header() {
   }, [menuOpen])
 
   // Light / dark theme. index.html already set it before the page drew; this keeps React in sync.
-  const [theme, setTheme] = useState(() => document.documentElement.dataset.theme || 'dark')
+  const [theme, setTheme] = useState(() => document.documentElement.dataset.theme || 'light')
 
   const toggleTheme = () => {
     const next = theme === 'light' ? 'dark' : 'light'
