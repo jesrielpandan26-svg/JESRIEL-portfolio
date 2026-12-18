@@ -131,7 +131,7 @@ html[data-theme="light"] .nav-pill{ background: rgba(0, 0, 0, 0.06); }
 html[data-theme="light"] :is(
   .project-card, .contact-card, .stat, .bento-tile, .journey-panel,
   .stack-group, .terminal-card, .hero-badge, .learning-list li,
-  .stack-badge, .project-tabs, .certificate-view, .btn-ghost, .project-btn, .theme-toggle
+  .stack-badge, .project-tabs, .certificate-view, .btn-ghost, .project-btn:not(.project-btn--primary), .theme-toggle
 ){
   background: #ffffff;
   border-color: rgba(0, 0, 0, 0.1);
@@ -139,7 +139,7 @@ html[data-theme="light"] :is(
 html[data-theme="light"] :is(.project-card, .contact-card, .stat, .bento-tile, .journey-panel, .stack-group, .terminal-card){
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.05);
 }
-html[data-theme="light"] :is(.btn-ghost, .project-btn, .certificate-view, .stack-badge, .theme-toggle):hover{
+html[data-theme="light"] :is(.btn-ghost, .project-btn:not(.project-btn--primary), .certificate-view, .stack-badge, .theme-toggle):hover{
   background: #f4f4f5;
   border-color: rgba(0, 0, 0, 0.25);
 }
