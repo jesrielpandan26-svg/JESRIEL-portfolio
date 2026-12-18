@@ -116,7 +116,13 @@ export default function Home() {
           </div>
 
           <div className="dev-card-photo">
-            <img src={`${import.meta.env.BASE_URL}4r.jpg`} alt="Jesriel Dave Pandan" />
+            <img
+              src={`${import.meta.env.BASE_URL}4r.webp`}
+              alt="Jesriel Dave Pandan"
+              width="600"
+              height="900"
+              fetchPriority="high"
+            />
             <span className="dev-card-foil" aria-hidden="true" />
           </div>
 

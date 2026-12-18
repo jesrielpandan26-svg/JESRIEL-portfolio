@@ -92,7 +92,7 @@ export const certificates = [
     issuer: 'Ethel Programming Computer Programming Services',
     date: 'August 31, 2026',
     type: 'Certificate of Participation',
-    image: 'certificates/laravel-workshop.jpg',
+    image: 'certificates/laravel-workshop.webp',
   },
 ]
 
@@ -123,7 +123,7 @@ export const projects = [
       'PayMongo payments (GCash, Maya, QR Ph, card) confirmed automatically by webhook',
       'Live customer ↔ pilot chat, automatic pricing and ID + selfie verification',
     ],
-    image: 'projects/climbex.png',
+    image: 'projects/climbex.webp',
     tech: ['PHP 8', 'MySQL', 'JavaScript', 'PayMongo API'],
     github: 'https://github.com/jesrielpandan26-svg/climbex',
     demo: 'https://climbex.gamer.gd',

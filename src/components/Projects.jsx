@@ -25,6 +25,7 @@ function Preview({ project }) {
           width="1200"
           height="630"
           loading="lazy"
+          decoding="async"
         />
       </div>
     )

@@ -113,6 +113,10 @@ export default function Certificates() {
                 src={imageSrc}
                 alt={current.title}
                 className="certificate-image"
+                width="1400"
+                height="990"
+                loading="lazy"
+                decoding="async"
               />
               <span className="certificate-glare" aria-hidden="true" />
             </button>

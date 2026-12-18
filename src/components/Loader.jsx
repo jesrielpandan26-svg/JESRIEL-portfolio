@@ -170,7 +170,7 @@ export default function Loader() {
   if (!play || phase === 'done') return null
 
   const scanned = phase !== 'drop'
-  const photo = `${import.meta.env.BASE_URL}4r.jpg`
+  const photo = `${import.meta.env.BASE_URL}4r.webp`
 
   return (
     <div
