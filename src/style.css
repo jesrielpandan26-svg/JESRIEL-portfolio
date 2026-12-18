@@ -536,7 +536,7 @@ section{
   transition: transform 260ms cubic-bezier(.2, .9, .2, 1), box-shadow 260ms, background 260ms;
 }
 
-.contact-icon i{
+.contact-icon .icon{
   display: inline-block;
   transform-origin: center;
   transition: transform 300ms;
@@ -565,7 +565,7 @@ section{
   transform: translateX(-50%) translateY(0);
 }
 
-.contact-icon:hover i, .contact-icon:focus i{
+.contact-icon:hover .icon, .contact-icon:focus .icon{
   transform: translateY(-6px) scale(1.08) rotate(-6deg);
 }
 
@@ -580,11 +580,11 @@ section{
 
 .contact-icon.github{ background: linear-gradient(135deg, #111111, #444444); }
 
-.contact-social .contact-icon:nth-child(1) i{ animation-delay: 0s; }
+.contact-social .contact-icon:nth-child(1) .icon{ animation-delay: 0s; }
 
-.contact-social .contact-icon:nth-child(2) i{ animation-delay: 0.12s; }
+.contact-social .contact-icon:nth-child(2) .icon{ animation-delay: 0.12s; }
 
-.contact-social .contact-icon:nth-child(3) i{ animation-delay: 0.24s; }@keyframes bob {
+.contact-social .contact-icon:nth-child(3) .icon{ animation-delay: 0.24s; }@keyframes bob {
   0%, 100% { transform: translateY(0); }
   50%      { transform: translateY(-4px); }
 }
@@ -1032,8 +1032,8 @@ header.site-header.floating-header.is-scrolled{
   background: rgba(var(--ink-rgb), 0.07);
   border-color: var(--accent-border);
 }
-.theme-toggle i{ font-size: 16px; transition: transform 0.4s var(--ease-out); }
-.theme-toggle:hover i{ transform: rotate(-20deg); }
+.theme-toggle .icon{ font-size: 16px; transition: transform 0.4s var(--ease-out); }
+.theme-toggle:hover .icon{ transform: rotate(-20deg); }
 
 @media (max-width: 768px){
   .floating-header .theme-toggle{ margin-left: auto; }
@@ -4246,3 +4246,13 @@ html:not([data-theme="light"]) .hero-word--accent{
   html:not([data-theme="light"]) .hero-word--accent{ animation: none; color: var(--text); background: none; }
 }
 
+
+/* inline SVG icons (Icon.jsx): sized like text, same as Font Awesome's SVG icons */
+.icon{
+  display: inline-block;
+  height: 1em;
+  width: auto;
+  overflow: visible;
+  vertical-align: -0.125em;
+  flex-shrink: 0;
+}

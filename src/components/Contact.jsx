@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { socials, CONTACT_EMAIL } from '../data.js'
+import Icon from './Icon.jsx'
 
 // "https://github.com/jesrielpandan26-svg" → "@jesrielpandan26-svg"
 const handleFrom = (url) => {
@@ -51,7 +52,7 @@ export default function Contact() {
                 <li key={s.name}>
                   <a href={s.url} target="_blank" rel="noopener noreferrer" className="contact-link">
                     <span className={`contact-link-icon ${s.className}`} aria-hidden="true">
-                      <i className={`fab ${s.icon}`} />
+                      <Icon name={s.icon} />
                     </span>
                     <span className="contact-link-text">
                       <strong>{s.name}</strong>
@@ -67,7 +68,7 @@ export default function Contact() {
 
         <div className="contact-card email-card">
           <span className="email-card-icon" aria-hidden="true">
-            <i className="fa-solid fa-envelope" />
+            <Icon name="envelope" />
           </span>
 
           <div className="email-card-head">
@@ -87,7 +88,7 @@ export default function Contact() {
               onClick={copyEmail}
               aria-label={copied ? 'Email copied' : 'Copy email address'}
             >
-              <i className={copied ? 'fa-solid fa-check' : 'fa-regular fa-copy'} aria-hidden="true" />
+              <Icon name={copied ? 'check' : 'copy'} />
               <span>{copied ? 'Copied' : 'Copy'}</span>
             </button>
           </div>
@@ -97,14 +98,14 @@ export default function Contact() {
               href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(MAIL_SUBJECT)}`}
               className="contact-submit"
             >
-              <i className="fa-solid fa-paper-plane" aria-hidden="true" /> Send an email
+              <Icon name="paper-plane" /> Send an email
             </a>
             <a
               href={`${import.meta.env.BASE_URL}JES.pdf`}
               download="Jesriel CV Resume.pdf"
               className="btn btn-ghost email-card-cv"
             >
-              <i className="fa-solid fa-download" aria-hidden="true" /> Download CV
+              <Icon name="download" /> Download CV
             </a>
           </div>
 

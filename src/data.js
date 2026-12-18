@@ -115,7 +115,7 @@ export const projects = [
     slug: 'climbex',
     type: 'web',
     featured: true,
-    icon: 'fa-solid fa-ranking-star',
+    icon: 'ranking-star',
     tag: 'Final project · Team of 2',
     desc: 'A school project: a marketplace where Mobile Legends players hire ID-verified, rated "pilots" to climb the ranked ladder — with online payment held safely until the customer confirms the climb. Not affiliated with Moonton or Mobile Legends: Bang Bang.',
     highlights: [
@@ -133,7 +133,7 @@ export const projects = [
     slug: 'staysync',
     type: 'web',
     featured: true,
-    icon: 'fa-solid fa-house-user',
+    icon: 'house-user',
     tag: 'Boarding house management system',
     desc: 'A management system for a boarding house: the owner manages rooms, tenants, maintenance requests and announcements, while tenants log in to see their room and send requests.',
     highlights: [
@@ -150,7 +150,7 @@ export const projects = [
     title: 'Jesriel Portfolio',
     slug: 'portfolio',
     type: 'web',
-    icon: 'fa-solid fa-code',
+    icon: 'code',
     desc: 'This site. A React portfolio with a custom student-ID intro, a design-token system and scroll-aware navigation.',
     tech: ['React', 'Vite', 'CSS'],
     github: 'https://github.com/jesrielpandan26-svg/JESRIEL-portfolio',
@@ -162,7 +162,7 @@ export const projects = [
     title: 'Who Wants to Be a Billionaire',
     slug: 'billionaire-game',
     type: 'console',
-    icon: 'fa-solid fa-dice',
+    icon: 'dice',
     desc: 'An interactive console quiz game inspired by Who Wants to Be a Millionaire.',
     command: 'java BillionaireGame',
     tech: ['Java'],
@@ -177,14 +177,14 @@ export const socials = [
   {
     name: 'LinkedIn',
     className: 'linkedin',
-    icon: 'fa-linkedin-in',
+    icon: 'linkedin-in',
     url: 'https://www.linkedin.com/in/jesriel-dave-pandan-a79165453/',
     handle: 'Jesriel Dave Pandan',
   },
-  { name: 'GitHub', className: 'github', icon: 'fa-github', url: 'https://github.com/jesrielpandan26-svg' },
-  { name: 'Facebook', className: 'facebook', icon: 'fa-facebook-f', url: 'https://www.facebook.com/jesrieldave.pandan/' },
-  { name: 'Telegram', className: 'telegram', icon: 'fa-telegram', url: 'https://t.me/Asrileee' },
-  { name: 'Instagram', className: 'instagram', icon: 'fa-instagram', url: 'https://www.instagram.com/rielzyyyyyyyy/' },
+  { name: 'GitHub', className: 'github', icon: 'github', url: 'https://github.com/jesrielpandan26-svg' },
+  { name: 'Facebook', className: 'facebook', icon: 'facebook-f', url: 'https://www.facebook.com/jesrieldave.pandan/' },
+  { name: 'Telegram', className: 'telegram', icon: 'telegram', url: 'https://t.me/Asrileee' },
+  { name: 'Instagram', className: 'instagram', icon: 'instagram', url: 'https://www.instagram.com/rielzyyyyyyyy/' },
 ]
 
 // Shown on the "Email me" card in Contact (copy button + opens the visitor's email app)

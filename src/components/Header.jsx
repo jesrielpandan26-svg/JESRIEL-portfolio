@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import Icon from './Icon.jsx'
 
 const links = [
   { id: 'home', label: 'Home' },
@@ -111,7 +112,7 @@ export default function Header() {
         aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
         title={theme === 'light' ? 'Dark mode' : 'Light mode'}
       >
-        <i className={theme === 'light' ? 'fa-solid fa-moon' : 'fa-solid fa-sun'} aria-hidden="true" />
+        <Icon name={theme === 'light' ? 'moon' : 'sun'} />
       </button>
 
       <button

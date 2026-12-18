@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { projects } from '../data.js'
+import Icon from './Icon.jsx'
 import useInView from '../useInView.js'
 
 const TABS = [
@@ -37,7 +38,7 @@ function Preview({ project }) {
       <div className="project-preview project-preview--modules" aria-hidden="true">
         <div className="mini-sidebar">
           <span className="mini-logo">
-            <i className={project.icon} />
+            <Icon name={project.icon} />
           </span>
           {project.modules.map((m, i) => (
             <span key={m} className={`mini-nav ${i === 0 ? 'is-active' : ''}`}>{m}</span>
@@ -82,7 +83,7 @@ function ProjectCard({ project, index }) {
         <div className="project-info">
           <div className="project-heading">
             <span className="project-icon" aria-hidden="true">
-              <i className={project.icon} />
+              <Icon name={project.icon} />
             </span>
             <h3>{project.title}</h3>
           </div>
@@ -119,7 +120,7 @@ function ProjectCard({ project, index }) {
             )}
             {project.github && (
               <a href={project.github} target="_blank" rel="noopener noreferrer" className="project-btn">
-                <i className="fab fa-github" aria-hidden="true" /> Source code
+                <Icon name="github" /> Source code
                 <span className="sr-only"> for {project.title} on GitHub</span>
               </a>
             )}

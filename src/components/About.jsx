@@ -1,5 +1,6 @@
 import useInView from '../useInView.js'
 import { skills } from '../data.js'
+import Icon from './Icon.jsx'
 
 const journey = [
   {
@@ -61,7 +62,7 @@ export default function About() {
         {/* Education */}
         <article className="bento-tile bento-edu" style={{ '--i': 1 }}>
           <span className="bento-icon" aria-hidden="true">
-            <i className="fa-solid fa-graduation-cap" />
+            <Icon name="graduation-cap" />
           </span>
           <span className="bento-label">Education</span>
           <h3>Caraga State University</h3>
@@ -108,7 +109,7 @@ export default function About() {
 
         {/* Motto */}
         <article className="bento-tile bento-quote" style={{ '--i': 4 }}>
-          <i className="fa-solid fa-quote-left bento-quote-mark" aria-hidden="true" />
+          <Icon name="quote-left" className="bento-quote-mark" />
           <p>My journey is still unfolding — and I'm excited about what I'll build next.</p>
           <span className="bento-sign">— Jesriel</span>
         </article>
