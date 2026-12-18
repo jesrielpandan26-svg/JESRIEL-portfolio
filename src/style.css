@@ -500,6 +500,10 @@ section{
 #projects{
   padding: 100px 60px;
 }
+/* phones: same side space as the other sections, so the cards use the screen */
+@media (max-width: 600px){
+  #projects{ padding-left: 24px; padding-right: 24px; }
+}
 
 .contact-container{
   max-width: 900px;
@@ -4255,4 +4259,11 @@ html:not([data-theme="light"]) .hero-word--accent{
   overflow: visible;
   vertical-align: -0.125em;
   flex-shrink: 0;
+}
+
+/* phones: keep the email address on one line (copy button shows just its icon) */
+@media (max-width: 480px){
+  .email-card-value{ font-size: 13px; }
+  .email-copy{ padding: 0 12px; min-width: 40px; justify-content: center; }
+  .email-copy span{ display: none; }
 }
