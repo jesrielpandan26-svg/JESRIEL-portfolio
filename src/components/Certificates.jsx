@@ -84,13 +84,13 @@ export default function Certificates() {
     >
       <div className="certificates-content">
         <div className="certificates-heading">
-          <span className="section-eyebrow">Continuous learning</span>
+          <span className="section-eyebrow">Training</span>
 
           <h2 className="section-title">
             My <span className="text-accent">certificates</span>
           </h2>
 
-          <p className="section-intro">Every learning experience is a step forward.</p>
+          <p className="section-intro">Workshops and trainings I've completed.</p>
         </div>
 
         <div

@@ -1,12 +1,11 @@
 import useInView from '../useInView.js'
-import { skills } from '../data.js'
 import Icon from './Icon.jsx'
 
 const journey = [
   {
     step: '01',
     title: 'Programming foundations',
-    text: 'Building my fundamentals through Java, Python, HTML, CSS and JavaScript.',
+    text: 'Started with Java, Python, HTML, CSS and JavaScript.',
   },
   {
     step: '02',
@@ -16,7 +15,7 @@ const journey = [
   {
     step: '03',
     title: 'Expanding my stack',
-    text: 'Exploring React and Laravel while using Git, GitHub, XAMPP and Netlify.',
+    text: 'React (this portfolio) and Laravel, with Git, GitHub, XAMPP and Netlify.',
   },
   {
     step: '04',
@@ -25,9 +24,6 @@ const journey = [
     current: true,
   },
 ]
-
-// "Currently learning" comes from skills marked status: 'Learning' in data.js
-const learning = skills.filter((s) => s.status === 'Learning')
 
 export default function About() {
   const [sectionRef, visible] = useInView(0.12)
@@ -43,7 +39,7 @@ export default function About() {
         <h2 className="section-title">
           My <span className="text-accent">developer journey</span>
         </h2>
-        <p className="section-intro">Learning. Building. Growing.</p>
+        <p className="section-intro">Code, projects and how I got here.</p>
       </div>
 
       <div className="bento">
@@ -53,9 +49,8 @@ export default function About() {
           <h3>Every project brings me closer to my goal.</h3>
           <p>
             I'm a second-year BSIT student at Caraga State University Cabadbaran Campus,
-            developing my programming skills through hands-on experience. From console
-            applications to database-driven web projects, I'm continuously learning how to
-            turn ideas into useful software.
+            building software hands-on. From console applications to database-driven web
+            projects, I turn ideas into software people can actually use.
           </p>
         </article>
 
@@ -89,28 +84,10 @@ export default function About() {
           </ol>
         </article>
 
-        {/* Currently learning */}
-        <article className="bento-tile bento-learning" style={{ '--i': 3 }}>
-          <span className="bento-label">
-            <span className="live-dot" aria-hidden="true" /> Currently learning
-          </span>
-          <ul className="learning-list">
-            {learning.map((skill) => (
-              <li key={skill.name}>
-                <img src={skill.icon} alt="" width="28" height="28" />
-                <div>
-                  <strong>{skill.name}</strong>
-                  <small>{skill.desc}</small>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </article>
-
         {/* Motto */}
-        <article className="bento-tile bento-quote" style={{ '--i': 4 }}>
+        <article className="bento-tile bento-quote" style={{ '--i': 3 }}>
           <Icon name="quote-left" className="bento-quote-mark" />
-          <p>My journey is still unfolding — and I'm excited about what I'll build next.</p>
+          <p>Build it, test it, make it better. Then build the next one.</p>
           <span className="bento-sign">— Jesriel</span>
         </article>
       </div>

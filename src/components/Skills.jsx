@@ -48,7 +48,7 @@ export default function Skills() {
           Tools I <span className="text-accent">build with</span>
         </h2>
         <p className="section-intro">
-          Technologies I use, explore, and keep learning while building console and web projects.
+          Technologies I use to build console and web projects.
         </p>
       </div>
 
@@ -67,7 +67,7 @@ export default function Skills() {
               <dt>{category}</dt>
               <dd>
                 {list.map((s) => (
-                  <span key={s.name} className={s.status ? 'is-learning' : ''} title={s.desc}>
+                  <span key={s.name} title={s.desc}>
                     {s.name}
                   </span>
                 ))}

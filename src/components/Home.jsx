@@ -63,7 +63,7 @@ export default function Home() {
         </p>
 
         <p className="hero-lede hero-reveal" style={{ '--d': 6 }}>
-          I'm a second-year BSIT student learning to build complete, user-friendly web
+          I'm a second-year BSIT student who builds complete, user-friendly web
           applications — from clean front-ends to the databases behind them. I turn ideas
           into working software, one project at a time.
         </p>
@@ -128,7 +128,7 @@ export default function Home() {
 
           <div className="dev-card-name">
             <p>Jesriel Dave Pandan</p>
-            <span>@jesrieldave · Full-stack in progress</span>
+            <span>@jesrieldave · Full-stack developer</span>
           </div>
 
           <dl className="dev-card-stats">

@@ -3078,7 +3078,7 @@ html, body{ overflow-x: clip; }
   grid-template-columns: repeat(3, minmax(0, 1fr));
   grid-template-areas:
     "intro   intro    edu"
-    "journey journey  learning"
+    "journey journey  quote"
     "journey journey  quote";
   gap: var(--space-4);
 }
@@ -3086,7 +3086,6 @@ html, body{ overflow-x: clip; }
 .bento-intro{ grid-area: intro; }
 .bento-edu{ grid-area: edu; }
 .bento-journey{ grid-area: journey; }
-.bento-learning{ grid-area: learning; }
 .bento-quote{ grid-area: quote; }
 
 .bento-tile{
@@ -3329,16 +3328,15 @@ html, body{ overflow-x: clip; }
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-areas:
       "intro    intro"
-      "edu      learning"
-      "journey  journey"
-      "quote    quote";
+      "edu      quote"
+      "journey  journey";
   }
 }
 
 @media (max-width: 600px){
   .bento{
     grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "intro" "edu" "learning" "journey" "quote";
+    grid-template-areas: "intro" "edu" "journey" "quote";
   }
   .bento-tile{ padding: var(--space-6); }
 }

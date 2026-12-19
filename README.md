@@ -1,6 +1,6 @@
 # Jesriel Pandan · Portfolio
 
-My personal portfolio. I'm a second-year BSIT student at Caraga State University – Cabadbaran Campus, learning to build complete web applications.
+My personal portfolio. I'm a second-year BSIT student at Caraga State University – Cabadbaran Campus, building complete web applications.
 
 **Live site:** https://jesrielpandan26-svg.github.io/JESRIEL-portfolio/
 
@@ -10,7 +10,7 @@ My personal portfolio. I'm a second-year BSIT student at Caraga State University
 
 - **Intro:** a short Student ID card animation when you open the site
 - **Home:** an ID-style photo card, a typing role line, a CV download and quick stats
-- **About:** education, what I'm currently learning, and my journey so far
+- **About:** education and my journey so far
 - **Tech stack:** the languages, frameworks and tools I use
 - **Projects:** web and console projects with live demos and source code, including [Climbex](https://climbex.gamer.gd) and [StaySync](https://staysync-demo.onrender.com)
 - **Certificates**, and a **Contact** section with an email card and social links

@@ -7,7 +7,7 @@ const devicon = (name) =>
 export const roles = [
   'Aspiring Full-Stack Developer',
   'Second-year BSIT Student',
-  'Always Learning',
+  'Web Developer',
 ]
 
 export const skills = [
@@ -37,16 +37,14 @@ export const skills = [
     icon: devicon('react'),
     alt: 'React logo',
     category: 'Front End',
-    desc: 'Currently learning components, props, and state.',
-    status: 'Learning',
+    desc: 'Component-based interfaces; this portfolio is built with it.',
   },
   {
     name: 'Laravel',
     icon: devicon('laravel'),
     alt: 'Laravel logo',
     category: 'Back End',
-    desc: 'Currently learning Laravel basics and MVC structure.',
-    status: 'Learning',
+    desc: 'PHP framework for MVC web applications.',
   },
   { name: 'PHP', icon: devicon('php'), alt: 'PHP logo', category: 'Back End', desc: 'PHP web application development.' },
   { name: 'MySQL', icon: devicon('mysql'), alt: 'MySQL logo', category: 'Database', desc: 'Relational database used in web projects.' },
@@ -135,16 +133,16 @@ export const projects = [
     featured: true,
     icon: 'house-user',
     tag: 'Boarding house management system',
-    desc: 'A management system for a boarding house: the owner manages rooms, tenants, maintenance requests and announcements, while tenants log in to see their room and send requests.',
+    desc: 'A management system for a boarding house: the owner manages rooms, tenants, rent payments, maintenance requests and announcements, while tenants log in to see their room, bill and requests.',
     highlights: [
       'Separate admin and tenant dashboards with role-based access',
       'Object-oriented design: manager classes, models and custom exceptions',
-      'Room capacity checks, duplicate-tenant protection and JSON data storage',
+      'Rent tracking with payment history, and a 30-day archive to restore deleted tenants',
     ],
-    modules: ['Rooms', 'Tenants', 'Requests', 'Announcements'],
+    modules: ['Rooms', 'Tenants', 'Payments', 'Requests'],
     tech: ['Python', 'Flask', 'Jinja', 'OOP'],
     github: 'https://github.com/jesrielpandan26-svg/staysync-system',
-    demo: '',
+    demo: 'https://staysync-demo.onrender.com',
   },
   {
     title: 'Jesriel Portfolio',

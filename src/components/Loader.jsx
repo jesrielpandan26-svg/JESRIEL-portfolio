@@ -19,7 +19,7 @@ const ID = {
     ['Handle', '@jesrieldave'],
     ['Campus', 'Cabadbaran'],
     ['Goal', 'Full-Stack Dev'],
-    ['Status', 'Always learning'],
+    ['Status', 'Open to work'],
   ],
   code: 'RIELZY · BSIT',
 }
