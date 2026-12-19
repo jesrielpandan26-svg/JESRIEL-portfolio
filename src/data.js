@@ -123,7 +123,7 @@ export const projects = [
     ],
     image: 'projects/climbex.webp',
     tech: ['PHP 8', 'MySQL', 'JavaScript', 'PayMongo API'],
-    github: 'https://github.com/jesrielpandan26-svg/climbex',
+    github: '', // repo is private, so no Source code button
     demo: 'https://climbex.gamer.gd',
   },
   {
