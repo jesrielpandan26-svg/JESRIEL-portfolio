@@ -148,7 +148,7 @@ export default function Projects() {
           Things I've <span className="text-accent">built</span>
         </h2>
         <p className="section-intro">
-          From database-driven web systems to console games — each one taught me something new.
+          From database-driven web systems to console games.
         </p>
 
         <div className="project-tabs" role="tablist" aria-label="Project type" style={{ '--tab': tabIndex }}>

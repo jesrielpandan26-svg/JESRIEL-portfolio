@@ -3300,7 +3300,7 @@ html, body{ overflow-x: clip; }
 .bento-quote{
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: center;
   gap: var(--space-4);
 }
 

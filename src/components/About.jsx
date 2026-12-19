@@ -48,7 +48,7 @@ export default function About() {
           <span className="bento-label">Aspiring full-stack developer</span>
           <h3>Every project brings me closer to my goal.</h3>
           <p>
-            I'm a second-year BSIT student at Caraga State University Cabadbaran Campus,
+            I'm a second-year BSIT student at Caraga State University – Cabadbaran Campus,
             building software hands-on. From console applications to database-driven web
             projects, I turn ideas into software people can actually use.
           </p>
