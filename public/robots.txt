@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://jesrielpandan26-svg.github.io/JESRIEL-portfolio/sitemap.xml
+Sitemap: https://jesrielpandan.dev/sitemap.xml

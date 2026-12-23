@@ -152,7 +152,7 @@ export const projects = [
     desc: 'This site. A React portfolio with a custom student-ID intro, a design-token system and scroll-aware navigation.',
     tech: ['React', 'Vite', 'CSS'],
     github: 'https://github.com/jesrielpandan26-svg/JESRIEL-portfolio',
-    demo: 'https://jesrielpandan26-svg.github.io/JESRIEL-portfolio/',
+    demo: 'https://jesrielpandan.dev/',
   },
 
   // ---------- CONSOLE ----------

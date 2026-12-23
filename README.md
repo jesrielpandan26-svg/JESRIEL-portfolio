@@ -2,7 +2,7 @@
 
 My personal portfolio. I'm a second-year BSIT student at Caraga State University – Cabadbaran Campus, building complete web applications.
 
-**Live site:** https://jesrielpandan26-svg.github.io/JESRIEL-portfolio/
+**Live site:** https://jesrielpandan.dev/
 
 ![Portfolio preview](public/og-image.png)
 
